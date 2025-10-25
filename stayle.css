@@ -1,0 +1,78 @@
+body {
+  margin: 0;
+  font-family: 'Readex Pro', sans-serif;
+  background-color: #ffffff;
+}
+
+/* الهيدر */
+.header {
+  background-color: rgb(240, 157, 240);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 50px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  width: 50px;
+}
+
+/* الروابط */
+.header-links a {
+  color: #fffaf0;
+  padding: 8px 20px;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: 500;
+  transition: all 0.3s ease; /* لتنعيم الحركة */
+}
+
+/* تأثير hover */
+.header-links a:hover {
+  background-color: rgb(206, 19, 168);
+  box-shadow: 0 4px 10px rgba(206, 19, 168, 0.4);
+  transform: scale(1.1);
+  color: white;
+}
+
+/* الصفحة الرئيسية */
+.landing-page {
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* الخلفية */
+.background {
+  width:1000px;
+   padding: 50px 170px; 
+   top: 10%; 
+   left: 50%; 
+   transform: translate(-0%, -2%);
+}
+
+/* الزر في الوسط */
+.btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 170%);
+  padding: 15px 35px;
+  border-radius: 30px;
+  background-color: rgb(206, 19, 168);
+  color: #fff;
+  font-family: 'Readex Pro', sans-serif;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: fixed;
+}
+
+.btn:hover {
+  background-color: rgb(240, 157, 240);
+  transform: translate(-50%, 171%) scale(1.05);
+}

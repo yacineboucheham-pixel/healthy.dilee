@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Choose Your Healthy Cakes 🍰</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-color: #fff9fd;
+      font-family: 'Readex Pro', sans-serif;
+      margin: 0;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      color: rgb(206, 19, 168);
+      font-family: 'Lalezar', cursive;
+      margin-bottom: 40px;
+    }
+
+    .menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      padding: 0 20px;
+    }
+
+    .cake-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 18px rgba(206, 19, 168, 0.1);
+      overflow: hidden;
+      transition: 0.3s;
+      padding-bottom: 15px;
+    }
+
+    .cake-card:hover {
+      transform: scale(1.05);
+    }
+
+    .cake-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .cake-card h3 {
+      margin: 10px 0;
+      color: rgb(206, 19, 168);
+    }
+
+    .cake-card h4 {
+      margin: 10px 70px;
+      color: rgb(255, 255, 255);
+      background-color: brown;
+      border-radius: 30px;
+    }
+
+    .quantity-input {
+      width: 60px;
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+      margin-top: 5px;
+    }
+
+    .checkbox {
+      margin-top: 10px;
+    }
+
+    .order-btn {
+      display: inline-block;
+      margin-top: 40px;
+      background-color: rgb(206, 19, 168);
+      color: white;
+      padding: 14px 35px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .order-btn:hover {
+      background-color: rgb(240, 157, 240);
+    }
+  </style>
+  <link rel="stylesheet" href="stayle.css">
+</head>
+<body>
+
+  <!--header links-->
+    <div class="header">
+        <img class="logo" src="logo.png" alt="">
+        <div class="header-links">
+            <a href="indext.html">Home</a>
+     <a href="https://www.instagram.com/healthy.dilee/"  >Contact us ❤️</a>
+        <a href="وصفات">Recettes 🍰</a>
+        <a href="about.html">About !</a>
+        </div>
+    </div>
+
+  <h1>Choose Your Favorite Healthy Cakes 🍪</h1>
+
+  <form id="menuForm" onsubmit="saveOrder(event)">
+    <div class="menu-container">
+
+      <!-- مثال: نوع واحد -->
+      <div class="cake-card">
+        <img src="cakes/brownie.jpeg" alt="براونيز">
+        <h3>براونيز</h3>
+        <h4>150 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="براونيز">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_chocolate" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/limon.jpeg" alt="كايك ليمون">
+        <h3>كايك ليمون</h3>
+        <h4>150 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Vanilla Cake">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_vanilla" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/braj.jpeg" alt="Cheesecake">
+        <h3>براج</h3>
+        <h4>120 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Cheesecake">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_cheesecake" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/cake.jpg" alt="Brownie Fit">
+        <h3>كــــايك</h3>
+        <h4>150 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Brownie Fit">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_brownie" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/tamina.jpeg" alt="Chocolate Cake">
+        <h3>طمينة</h3>
+        <h4>250 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Chocolate Cake">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_chocolate" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/cookies.jpg" alt="Vanilla Cake">
+        <h3>كوكيــز</h3>
+        <h4>100 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Vanilla Cake">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_vanilla" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/nakach.jpeg" alt="Cheesecake">
+        <h3>كعك نقـاش</h3>
+        <h4>140 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Cheesecake">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_cheesecake" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/sabli.jpeg" alt="Brownie Fit">
+        <h3>صــابلي</h3>
+        <h4>120 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Brownie Fit">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_brownie" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/mamol.jpeg" alt="Chocolate Cake">
+        <h3>معمـول</h3>
+        <h4>120 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Chocolate Cake">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_chocolate" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/tcharak.jpeg" alt="Vanilla Cake">
+        <h3>تشـاراك</h3>
+        <h4>140 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Vanilla Cake">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_vanilla" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/baklawa.jpeg" alt="Cheesecake">
+        <h3>بقلاوة</h3>
+        <h4>180 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Cheesecake">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_cheesecake" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/dziriyat.jpg" alt="Brownie Fit">
+        <h3>دزيريـات</h3>
+        <h4>220 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Brownie Fit">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_brownie" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/royal.jpeg" alt="Chocolate Cake">
+        <h3>مقرود روايـال</h3>
+        <h4>200 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Chocolate Cake">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_chocolate" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/kroki.jpg" alt="Vanilla Cake">
+        <h3>كروكي</h3>
+        <h4>120 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Vanilla Cake">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_vanilla" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/mchawek.jpeg" alt="Cheesecake">
+        <h3>مشـوك</h3>
+        <h4>140 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Cheesecake">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_cheesecake" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/ghribiya.jpeg" alt="Brownie Fit">
+        <h3>غريبيـة</h3>
+        <h4>140 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Brownie Fit">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_brownie" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/koucha.jpg" alt="Cheesecake">
+        <h3>مقرود كوشة</h3>
+        <h4>140 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Cheesecake">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_cheesecake" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/energie.jpeg" alt="Brownie Fit">
+        <h3>كريات الطاقة</h3>
+        <h4>200 Da</h4>
+        <h5>  كريات 3 </h5>
+        <input type="checkbox" class="checkbox" name="cakes" value="Brownie Fit">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_brownie" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/cake 2.jpg" alt="Brownie Fit">
+        <h3>كايك جوز الهند</h3>
+        <h4>150 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Brownie Fit">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_brownie" min="1" value="1">
+      </div>
+
+      <div class="cake-card">
+        <img src="cakes/louz.jpg" alt="Brownie Fit">
+        <h3> اللوزيات </h3>
+        <h4>150 Da</h4>
+        <input type="checkbox" class="checkbox" name="cakes" value="Brownie Fit">
+        <br>
+        <label>Quantity:</label>
+        <input type="number" class="quantity-input" name="qty_brownie" min="1" value="1">
+      </div>
+      <!-- يمكنك تكرار نفس الكود مع باقي الأنواع الـ18 -->
+    </div>
+
+    <button type="submit" class="order-btn">Order Now 💌</button>
+  </form>
+
+  <script>
+    function saveOrder(e) {
+      e.preventDefault();
+
+      const checkedCakes = document.querySelectorAll('input[name="cakes"]:checked');
+      let orderList = [];
+
+      checkedCakes.forEach(cake => {
+        const name = cake.value;
+        const qtyInput = document.querySelector(`input[name="qty_${name.toLowerCase().replace(' ', '')}"]`);
+        const qty = qtyInput ? qtyInput.value : 1;
+        orderList.push(`${qty} × ${name}`);
+      });
+
+      if (orderList.length === 0) {
+        alert("⚠️ Please select at least one cake!");
+        return;
+      }
+
+      // نحفظ الطلب مؤقتًا في localStorage
+      localStorage.setItem("selectedOrder", orderList.join(", "));
+      localStorage.setItem("totalPrice", document.getElementById("totalPrice").textContent); // أضف هذا السطر فقط
+
+      // الانتقال إلى صفحة الطلب
+      window.location.href = "order.html";
+    }
+  </script>
+
+  <script>
+  // حساب السعر الكلي عند التحديد أو تغيير الكمية
+  const checkboxes = document.querySelectorAll('.checkbox');
+  const quantities = document.querySelectorAll('.quantity-input');
+
+  // إنشاء عنصر لإظهار المجموع
+  const totalDiv = document.createElement('div');
+  totalDiv.id = 'totalPrice';
+  totalDiv.style.marginTop = '25px';
+  totalDiv.style.fontSize = '20px';
+  totalDiv.style.fontWeight = 'bold';
+  totalDiv.style.color = 'brown';
+  totalDiv.textContent = 'المجموع: 0 Da';
+  document.querySelector('form').appendChild(totalDiv);
+
+  function updateTotal() {
+    let total = 0;
+    document.querySelectorAll('.cake-card').forEach(card => {
+      const checkbox = card.querySelector('.checkbox');
+      const qty = parseInt(card.querySelector('.quantity-input').value) || 1;
+      const priceText = card.querySelector('h4').textContent;
+      const price = parseFloat(priceText.match(/\d+/)) || 0;
+
+      if (checkbox.checked) total += price * qty;
+    });
+    totalDiv.textContent = `المجموع: ${total} Da`;
+  }
+
+  // نحدث المجموع عند كل تغيير
+  checkboxes.forEach(ch => ch.addEventListener('change', updateTotal));
+  quantities.forEach(q => q.addEventListener('input', updateTotal));
+</script>
+
+
+</body>
+</html>
+

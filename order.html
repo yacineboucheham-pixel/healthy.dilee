@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Now 💌</title>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("34COC19NrwcDwiVKO"); // ضع مفتاحك من EmailJS
+    })();
+
+    function sendOrder(e) {
+      e.preventDefault();
+      emailjs.sendForm("service_5d27x6h", "template_028chd2", e.target)
+        .then(() => {
+          alert("✅ تم إرسال طلبك بنجاح!");
+          window.location.href = "success.html";
+        }, (error) => {
+          alert("❌ حدث خطأ أثناء الإرسال.");
+          console.log(error);
+        });
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fff9fd;
+      font-family: 'Readex Pro', sans-serif;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    form {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 6px 25px rgba(206, 19, 168, 0.15);
+      width: 90%;
+      max-width: 450px;
+    }
+    label {
+      font-weight: 600;
+      margin-top: 15px;
+      display: block;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 25px;
+      background-color: rgb(206, 19, 168);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 30px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background-color: rgb(240, 157, 240);
+    }
+  </style>
+</head>
+<body>
+
+  <form onsubmit="sendOrder(event)">
+    <h2>🧁 Complete Your Order</h2>
+
+    <label>Full Name:</label>
+    <input type="text" name="name" required>
+
+    <label>Wilaya:</label>
+    <input type="text" name="state" required>
+
+    <label>Address:</label>
+    <textarea name="address" rows="2" required></textarea>
+
+    <button type="submit">Send Order 💌</button>
+    <input type="hidden" name="order">
+    <input type="hidden" name="total">
+
+  </form>
+
+</body>
+</html>
+<script>
+window.onload = function() {
+  const order = localStorage.getItem("selectedOrder");
+  const total = localStorage.getItem("totalPrice");
+
+  if (order) {
+    document.querySelector('input[name="order"]').value = order;
+    const orderDiv = document.createElement("p");
+    orderDiv.innerHTML = "<strong>Your Selection:</strong> " + order;
+    document.querySelector("form").insertBefore(orderDiv, document.querySelector("button"));
+  }
+
+  if (total) {
+    document.querySelector('input[name="total"]').value = total;
+    const totalDiv = document.createElement("p");
+    totalDiv.innerHTML = "<strong>Total:</strong> " + total;
+    document.querySelector("form").insertBefore(totalDiv, document.querySelector("button"));
+  }
+};
+</script>
+
+
+
+
